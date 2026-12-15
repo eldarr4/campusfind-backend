@@ -18,3 +18,11 @@ dist/
 .idea/
 .DS_Store
 *.log
+
+# Local data
+campusfind.db
+uploads/
+
+# Frontend
+node_modules/
+frontend/dist/
