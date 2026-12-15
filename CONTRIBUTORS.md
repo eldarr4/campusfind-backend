@@ -1,8 +1,8 @@
 # Contributors: Group 11 (CSCI 3509, CampusFind)
 
-| Name | Student ID | Responsibilities (Assignment 2) |
-|------|------------|---------------------------------|
-| Eldar Mammadzada | P000027025 | Project setup, mock data, token authentication and role checks, API documentation |
-| Saleh Suleymanli | P000027039 | Items CRUD endpoints, validation and error handling, greeting page, automated tests |
+| Name | Student ID | Responsibilities (final project) |
+|------|------------|----------------------------------|
+| Eldar Mammadzada | YOUR_ID | Backend, PostgreSQL database, authentication, items API, Gemini AI, monitoring and Telegram alerts, tests |
+| Saleh Suleymanli | SALEH_ID | React frontend and UI design, claims API, documentation, Postman collection, demo |
 
 Instructor: Kamila Ismayilova
