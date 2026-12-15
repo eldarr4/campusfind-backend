@@ -2,7 +2,7 @@
 
 | Name | Student ID | Responsibilities (final project) |
 |------|------------|----------------------------------|
-| Eldar Mammadzada | 27025 | Backend, PostgreSQL database, authentication, items API, Gemini AI, monitoring and Telegram alerts, tests |
-| Saleh Suleymanli | 27039 | React frontend and UI design, claims API, documentation, Postman collection, demo |
+| Saleh Suleymanli | P000027039 | Claims API (claim, approve, reject), The whole React frontend, Docs (README, API docs, demo script) and Postman, Claims tests |
+| Eldar Mammadzada | P000027025 | Database, models, demo data , Login (passwords, JWT) and the items API, Gemini AI, monitoring, Telegram, watchdog |
 
 Instructor: Kamila Ismayilova
