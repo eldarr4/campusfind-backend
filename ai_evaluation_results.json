@@ -1,0 +1,849 @@
+{
+  "model": "gemini-3.5-flash",
+  "date": "2026-12-15",
+  "offline": false,
+  "results": [
+    {
+      "task": "cleanup",
+      "case": 1,
+      "input": "lost black iPhone at Library yesterday",
+      "expected": {
+        "category": "electronics",
+        "type": "lost",
+        "locationName": "Library",
+        "date": "2026-12-14"
+      },
+      "output": {
+        "title": "Black iPhone at the Library",
+        "description": "A black iPhone was lost at the Library.",
+        "category": "electronics",
+        "type": "lost",
+        "locationName": "Library",
+        "date": "2026-12-14",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 4.073198899975978,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 2,
+      "input": "found white earbuds at Cafeteria today",
+      "expected": {
+        "category": "electronics",
+        "type": "found",
+        "locationName": "Cafeteria",
+        "date": "2026-12-15"
+      },
+      "output": {
+        "title": "White earbuds at the Cafeteria",
+        "description": "A pair of white earbuds was found in the Cafeteria today.",
+        "category": "electronics",
+        "type": "found",
+        "locationName": "Cafeteria",
+        "date": "2026-12-15",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 7.606934000010369,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 3,
+      "input": "lost my passport at Building A today",
+      "expected": {
+        "category": "documents",
+        "type": "lost",
+        "locationName": "Building A",
+        "date": "2026-12-15"
+      },
+      "output": {
+        "title": "Personal identification passport document",
+        "description": "A passport was lost at Building A today.",
+        "category": "documents",
+        "type": "lost",
+        "locationName": "Building A",
+        "date": "2026-12-15",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 5.395293400011724,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 4,
+      "input": "found a student ID at Library yesterday",
+      "expected": {
+        "category": "documents",
+        "type": "found",
+        "locationName": "Library",
+        "date": "2026-12-14"
+      },
+      "output": {
+        "title": "Official Campus Student ID Card",
+        "description": "A student ID was found at the Library.",
+        "category": "documents",
+        "type": "found",
+        "locationName": "Library",
+        "date": "2026-12-14",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 3.674810800002888,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 5,
+      "input": "lost two silver keys at Sports Hall today",
+      "expected": {
+        "category": "keys",
+        "type": "lost",
+        "locationName": "Sports Hall",
+        "date": "2026-12-15"
+      },
+      "output": {
+        "title": "Two Silver Keys",
+        "description": "Two silver keys were lost at the Sports Hall today.",
+        "category": "keys",
+        "type": "lost",
+        "locationName": "Sports Hall",
+        "date": "2026-12-15",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 4.121772999991663,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 6,
+      "input": "found a car key with red fob at Building A yesterday",
+      "expected": {
+        "category": "keys",
+        "type": "found",
+        "locationName": "Building A",
+        "date": "2026-12-14"
+      },
+      "output": {
+        "title": "Car Key with Red Fob",
+        "description": "A car key with a red fob was found near Building A. Please claim it if it belongs to you.",
+        "category": "keys",
+        "type": "found",
+        "locationName": "Building A",
+        "date": "2026-12-14",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 3.80365499999607,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 7,
+      "input": "lost a blue backpack at Library today",
+      "expected": {
+        "category": "bags",
+        "type": "lost",
+        "locationName": "Library",
+        "date": "2026-12-15"
+      },
+      "output": {
+        "title": "Blue backpack at Library today",
+        "description": "Lost a blue backpack at Library today.",
+        "category": "bags",
+        "type": "lost",
+        "locationName": "Library",
+        "date": "2026-12-15",
+        "source": "fallback"
+      },
+      "source": "fallback",
+      "seconds": 20.566085099999327,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 8,
+      "input": "found a brown handbag at Cafeteria yesterday",
+      "expected": {
+        "category": "bags",
+        "type": "found",
+        "locationName": "Cafeteria",
+        "date": "2026-12-14"
+      },
+      "output": {
+        "title": "Brown Handbag in the Cafeteria",
+        "description": "A brown handbag was found at the Cafeteria. Please contact if it belongs to you.",
+        "category": "bags",
+        "type": "found",
+        "locationName": "Cafeteria",
+        "date": "2026-12-14",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 3.2460803000140004,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 9,
+      "input": "lost a green hoodie at Sports Hall today",
+      "expected": {
+        "category": "clothing",
+        "type": "lost",
+        "locationName": "Sports Hall",
+        "date": "2026-12-15"
+      },
+      "output": {
+        "title": "Green hoodie at Sports Hall today",
+        "description": "Lost a green hoodie at Sports Hall today.",
+        "category": "clothing",
+        "type": "lost",
+        "locationName": "Sports Hall",
+        "date": "2026-12-15",
+        "source": "fallback"
+      },
+      "source": "fallback",
+      "seconds": 20.840217400022084,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 10,
+      "input": "found a wool scarf at Building A yesterday",
+      "expected": {
+        "category": "clothing",
+        "type": "found",
+        "locationName": "Building A",
+        "date": "2026-12-14"
+      },
+      "output": {
+        "title": "Wool scarf at Building A",
+        "description": "A wool scarf was found at Building A.",
+        "category": "clothing",
+        "type": "found",
+        "locationName": "Building A",
+        "date": "2026-12-14",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 3.6970843999879435,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 11,
+      "input": "lost my black wallet at Cafeteria today",
+      "expected": {
+        "category": "accessories",
+        "type": "lost",
+        "locationName": "Cafeteria",
+        "date": "2026-12-15"
+      },
+      "output": {
+        "title": "Black wallet left at Cafeteria",
+        "description": "A black wallet was lost at the Cafeteria today.",
+        "category": "accessories",
+        "type": "lost",
+        "locationName": "Cafeteria",
+        "date": "2026-12-15",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 4.7239307000127155,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 12,
+      "input": "found round sunglasses at Sports Hall yesterday",
+      "expected": {
+        "category": "accessories",
+        "type": "found",
+        "locationName": "Sports Hall",
+        "date": "2026-12-14"
+      },
+      "output": {
+        "title": "Round sunglasses at Sports Hall yesterday",
+        "description": "Found round sunglasses at Sports Hall yesterday.",
+        "category": "accessories",
+        "type": "found",
+        "locationName": "Sports Hall",
+        "date": "2026-12-14",
+        "source": "fallback"
+      },
+      "source": "fallback",
+      "seconds": 20.484747500013327,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 13,
+      "input": "lost a calculus textbook at Library today",
+      "expected": {
+        "category": "books",
+        "type": "lost",
+        "locationName": "Library",
+        "date": "2026-12-15"
+      },
+      "output": {
+        "title": "Calculus Textbook Left at Library",
+        "description": "A calculus textbook was lost at the Library today.",
+        "category": "books",
+        "type": "lost",
+        "locationName": "Library",
+        "date": "2026-12-15",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 4.50198349999846,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 14,
+      "input": "found a purple notebook at Building A yesterday",
+      "expected": {
+        "category": "books",
+        "type": "found",
+        "locationName": "Building A",
+        "date": "2026-12-14"
+      },
+      "output": {
+        "title": "Purple Notebook at Building A",
+        "description": "A purple notebook was found at Building A.",
+        "category": "books",
+        "type": "found",
+        "locationName": "Building A",
+        "date": "2026-12-14",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 5.0490170000121,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 15,
+      "input": "lost a tennis ball at Sports Hall today",
+      "expected": {
+        "category": "other",
+        "type": "lost",
+        "locationName": "Sports Hall",
+        "date": "2026-12-15"
+      },
+      "output": {
+        "title": "Tennis ball at Sports Hall today",
+        "description": "Lost a tennis ball at Sports Hall today.",
+        "category": "other",
+        "type": "lost",
+        "locationName": "Sports Hall",
+        "date": "2026-12-15",
+        "source": "fallback"
+      },
+      "source": "fallback",
+      "seconds": 21.096708400000352,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "cleanup",
+      "case": 16,
+      "input": "found a small stuffed bear at Cafeteria yesterday",
+      "expected": {
+        "category": "other",
+        "type": "found",
+        "locationName": "Cafeteria",
+        "date": "2026-12-14"
+      },
+      "output": {
+        "title": "Small Stuffed Bear Toy",
+        "description": "A small stuffed bear was found in the Cafeteria.",
+        "category": "other",
+        "type": "found",
+        "locationName": "Cafeteria",
+        "date": "2026-12-14",
+        "source": "gemini"
+      },
+      "source": "gemini",
+      "seconds": 8.594239400001243,
+      "checks": {
+        "category": true,
+        "type": true,
+        "locationName": true,
+        "date": true
+      },
+      "valid": true,
+      "correct": true,
+      "baseline_correct": true
+    },
+    {
+      "task": "matching",
+      "case": 1,
+      "input": "black iPhone 13 cracked corner",
+      "candidates": {
+        "2": "black iPhone 13 cracked corner",
+        "3": "white Samsung Galaxy"
+      },
+      "expected_id": 2,
+      "top_id": 2,
+      "accepted_ids": [
+        2
+      ],
+      "output": [
+        {
+          "id": 2,
+          "score": 98,
+          "reason": "Identical model, color, cracked corner, location, and found after the lost date.",
+          "source": "gemini"
+        },
+        {
+          "id": 3,
+          "score": 5,
+          "reason": "Different brand, model, and color.",
+          "source": "gemini"
+        }
+      ],
+      "source": "gemini",
+      "seconds": 14.589736499998253,
+      "valid": true,
+      "correct": true,
+      "top_correct": true,
+      "baseline_correct": false
+    },
+    {
+      "task": "matching",
+      "case": 2,
+      "input": "white AirPods blue case",
+      "candidates": {
+        "2": "white AirPods blue case",
+        "3": "black wired headphones"
+      },
+      "expected_id": 2,
+      "top_id": 2,
+      "accepted_ids": [
+        2
+      ],
+      "output": [
+        {
+          "id": 2,
+          "score": 98,
+          "reason": "Exact match for description, color, and location, found one day after it was lost.",
+          "source": "gemini"
+        },
+        {
+          "id": 3,
+          "score": 5,
+          "reason": "Different item type and color; headphones instead of AirPods in a blue case.",
+          "source": "gemini"
+        }
+      ],
+      "source": "gemini",
+      "seconds": 5.567829999985406,
+      "valid": true,
+      "correct": true,
+      "top_correct": true,
+      "baseline_correct": false
+    },
+    {
+      "task": "matching",
+      "case": 3,
+      "input": "silver keys red star keyring",
+      "candidates": {
+        "2": "silver keys red star keyring",
+        "3": "gold keys green fob"
+      },
+      "expected_id": 2,
+      "top_id": 2,
+      "accepted_ids": [
+        2
+      ],
+      "output": [
+        {
+          "id": 2,
+          "score": 98,
+          "reason": "Exact match for description and location, found one day after being lost.",
+          "source": "gemini"
+        },
+        {
+          "id": 3,
+          "score": 10,
+          "reason": "Different key color and fob (gold with green fob vs silver with red star).",
+          "source": "gemini"
+        }
+      ],
+      "source": "gemini",
+      "seconds": 6.744871700007934,
+      "valid": true,
+      "correct": true,
+      "top_correct": true,
+      "baseline_correct": false
+    },
+    {
+      "task": "matching",
+      "case": 4,
+      "input": "blue backpack yellow patch",
+      "candidates": {
+        "2": "blue backpack yellow patch",
+        "3": "black leather handbag"
+      },
+      "expected_id": 2,
+      "top_id": 2,
+      "accepted_ids": [
+        2
+      ],
+      "output": [
+        {
+          "id": 2,
+          "score": 100,
+          "reason": "Exact match in item description, distinctive yellow patch, location, and found one day after being lost.",
+          "source": "gemini"
+        },
+        {
+          "id": 3,
+          "score": 0,
+          "reason": "Completely different bag type and color.",
+          "source": "gemini"
+        }
+      ],
+      "source": "gemini",
+      "seconds": 14.625575599988224,
+      "valid": true,
+      "correct": true,
+      "top_correct": true,
+      "baseline_correct": false
+    },
+    {
+      "task": "matching",
+      "case": 5,
+      "input": "green hoodie dragon logo",
+      "candidates": {
+        "2": "green hoodie dragon logo",
+        "3": "red wool coat"
+      },
+      "expected_id": 2,
+      "top_id": 2,
+      "accepted_ids": [
+        2,
+        3
+      ],
+      "output": [
+        {
+          "id": 2,
+          "score": 100,
+          "reason": "Same category (clothing); shared details: dragon, green, hoodie, logo; both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        },
+        {
+          "id": 3,
+          "score": 55,
+          "reason": "Same category (clothing); both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        }
+      ],
+      "source": "fallback",
+      "seconds": 20.55334210000001,
+      "valid": true,
+      "correct": false,
+      "top_correct": true,
+      "baseline_correct": false
+    },
+    {
+      "task": "matching",
+      "case": 6,
+      "input": "calculus textbook torn cover",
+      "candidates": {
+        "2": "calculus textbook torn cover",
+        "3": "history textbook blue cover"
+      },
+      "expected_id": 2,
+      "top_id": 2,
+      "accepted_ids": [
+        2,
+        3
+      ],
+      "output": [
+        {
+          "id": 2,
+          "score": 100,
+          "reason": "Same category (books); shared details: calculus, cover, textbook, torn; both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        },
+        {
+          "id": 3,
+          "score": 78,
+          "reason": "Same category (books); shared details: cover, textbook; both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        }
+      ],
+      "source": "fallback",
+      "seconds": 0.8323859000229277,
+      "valid": true,
+      "correct": false,
+      "top_correct": true,
+      "baseline_correct": false
+    },
+    {
+      "task": "matching",
+      "case": 7,
+      "input": "black wallet silver clasp",
+      "candidates": {
+        "2": "brown umbrella",
+        "3": "round sunglasses"
+      },
+      "expected_id": null,
+      "top_id": 2,
+      "accepted_ids": [
+        2,
+        3
+      ],
+      "output": [
+        {
+          "id": 2,
+          "score": 55,
+          "reason": "Same category (accessories); both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        },
+        {
+          "id": 3,
+          "score": 55,
+          "reason": "Same category (accessories); both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        }
+      ],
+      "source": "fallback",
+      "seconds": 1.09741259997827,
+      "valid": true,
+      "correct": false,
+      "top_correct": false,
+      "baseline_correct": false
+    },
+    {
+      "task": "matching",
+      "case": 8,
+      "input": "student ID Alice test label",
+      "candidates": {
+        "2": "passport Bob test label",
+        "3": "driving license Carol test label"
+      },
+      "expected_id": null,
+      "top_id": 3,
+      "accepted_ids": [
+        2,
+        3
+      ],
+      "output": [
+        {
+          "id": 3,
+          "score": 78,
+          "reason": "Same category (documents); shared details: label, test; both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        },
+        {
+          "id": 2,
+          "score": 78,
+          "reason": "Same category (documents); shared details: label, test; both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        }
+      ],
+      "source": "fallback",
+      "seconds": 0.9105865000165068,
+      "valid": true,
+      "correct": false,
+      "top_correct": false,
+      "baseline_correct": false
+    },
+    {
+      "task": "matching",
+      "case": 9,
+      "input": "red laptop Lenovo",
+      "candidates": {
+        "2": "white phone Samsung",
+        "3": "black USB cable"
+      },
+      "expected_id": null,
+      "top_id": 2,
+      "accepted_ids": [
+        2,
+        3
+      ],
+      "output": [
+        {
+          "id": 2,
+          "score": 55,
+          "reason": "Same category (electronics); both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        },
+        {
+          "id": 3,
+          "score": 55,
+          "reason": "Same category (electronics); both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        }
+      ],
+      "source": "fallback",
+      "seconds": 0.8624625999946147,
+      "valid": true,
+      "correct": false,
+      "top_correct": false,
+      "baseline_correct": false
+    },
+    {
+      "task": "matching",
+      "case": 10,
+      "input": "purple backpack moon patch",
+      "candidates": {
+        "2": "red suitcase",
+        "3": "green tote bag"
+      },
+      "expected_id": null,
+      "top_id": 3,
+      "accepted_ids": [
+        2,
+        3
+      ],
+      "output": [
+        {
+          "id": 3,
+          "score": 55,
+          "reason": "Same category (bags); both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        },
+        {
+          "id": 2,
+          "score": 55,
+          "reason": "Same category (bags); both at Library; found within 3 days of the loss",
+          "source": "fallback"
+        }
+      ],
+      "source": "fallback",
+      "seconds": 0.6392746000201441,
+      "valid": true,
+      "correct": false,
+      "top_correct": false,
+      "baseline_correct": false
+    }
+  ]
+}
