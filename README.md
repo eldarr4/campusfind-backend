@@ -1,7 +1,7 @@
-| Member | Worked on |
+| Member | Area |
 |---|---|
-| Saleh Suleymanli | Items CRUD endpoints, validation and error handling, greeting page, automated tests |
-| Eldar Mammadzada | Project setup, mock data, token authentication and role checks, API documentation |
+| Eldar Mammadzada | Backend, PostgreSQL database, authentication, items API, Gemini AI, monitoring and Telegram alerts, tests |
+| Saleh Suleymanli | React frontend and UI design, claims API, documentation, Postman collection, demo |
 
 ### Git contribution summary
 
