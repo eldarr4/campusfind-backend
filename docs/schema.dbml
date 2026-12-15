@@ -1,0 +1,74 @@
+// CampusFind database. Paste into https://dbdiagram.io to see the diagram.
+// The SQL version is docs/schema.sql (generated from app/models.py).
+
+Table users {
+  id integer [pk, increment]
+  email varchar(254) [unique, not null]
+  name varchar(80) [not null]
+  password_hash varchar(255) [not null, note: 'PBKDF2-SHA256, never the plain password']
+  role varchar(10) [not null, default: 'user', note: 'user | admin']
+  created_at timestamptz [not null]
+}
+
+Table locations {
+  id integer [pk, increment]
+  name varchar(100) [unique, not null, note: 'Library, Cafeteria, Sports hall, ...']
+}
+
+Table items {
+  id integer [pk, increment]
+  type varchar(10) [not null, note: 'lost | found']
+  title varchar(100) [not null]
+  description text [not null]
+  category varchar(20) [not null, note: 'electronics | documents | keys | bags | clothing | accessories | books | other']
+  location_id integer [not null, ref: > locations.id]
+  location_detail varchar(120)
+  date date [not null, note: 'when it was lost or found']
+  status varchar(10) [not null, default: 'active', note: 'active | resolved']
+  secret_detail varchar(200) [note: 'found items only; shown only to the finder (FR-09)']
+  verification_prompt varchar(200) [note: 'question the claimant must answer']
+  photo_path varchar(255)
+  owner_id integer [not null, ref: > users.id]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  resolved_at timestamptz
+  indexes {
+    (status, type)
+    category
+    date
+    owner_id
+  }
+}
+
+Table claims {
+  id integer [pk, increment]
+  item_id integer [not null, ref: > items.id]
+  claimant_id integer [not null, ref: > users.id]
+  message text [not null]
+  verification_answer varchar(300)
+  status varchar(10) [not null, default: 'pending', note: 'pending | approved | rejected | withdrawn']
+  created_at timestamptz [not null]
+  decided_at timestamptz
+}
+
+Table matches {
+  id integer [pk, increment]
+  lost_item_id integer [not null, ref: > items.id]
+  found_item_id integer [not null, ref: > items.id]
+  score integer [not null, note: '0-100']
+  reason varchar(300) [not null]
+  source varchar(20) [not null, note: 'gemini | fallback']
+  created_at timestamptz [not null]
+  indexes {
+    (lost_item_id, found_item_id) [unique]
+  }
+}
+
+Table alerts {
+  id integer [pk, increment]
+  rule varchar(40) [not null, note: 'database | server_errors | ai_failures | ai_rate_limit | slow | test']
+  level varchar(10) [not null, note: 'ALERT | WARNING | INFO']
+  message varchar(500) [not null]
+  delivered boolean [not null, note: 'true when Telegram accepted it']
+  created_at timestamptz [not null]
+}
