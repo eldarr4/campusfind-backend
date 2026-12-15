@@ -9,8 +9,8 @@ PROJECT_DESCRIPTION = (
 API_VERSION = "v1"
 
 TEAM = [
-    {"name": "Eldar Mammadzada", "student_id": "YOUR_ID",
+    {"name": "Eldar Mammadzada", "student_id": "27025",
      "built": "Backend, PostgreSQL database, authentication, items API, Gemini AI, monitoring and Telegram alerts, tests"},
-    {"name": "Saleh Suleymanli", "student_id": "SALEH_ID",
+    {"name": "Saleh Suleymanli", "student_id": "27039",
      "built": "React frontend and UI design, claims API, documentation, Postman collection, demo"},
 ]
