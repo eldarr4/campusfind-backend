@@ -1,0 +1,34 @@
+# Local PostgreSQL for CampusFind:  docker compose up -d db
+# Optional external watchdog:      docker compose --profile monitoring up -d watchdog
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: campusfind
+      POSTGRES_PASSWORD: campusfind
+      POSTGRES_DB: campusfind
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campusfind"]
+      interval: 5s
+      retries: 10
+
+  watchdog:
+    profiles: ["monitoring"]
+    image: python:3.12-alpine
+    command: python /app/monitoring/watchdog.py
+    working_dir: /app
+    volumes:
+      - ./monitoring:/app/monitoring:ro
+      - ./.env:/app/.env:ro
+    environment:
+      HEALTH_URL: http://host.docker.internal:8000/api/v1/health
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
