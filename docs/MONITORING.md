@@ -9,14 +9,41 @@ CampusFind watches itself and posts alerts to the team's Telegram channel. It us
 3. **A rule detects it.** `Monitor.check()` in `app/monitoring.py` runs every `MONITOR_INTERVAL_SECONDS` (60 by default) and evaluates the rules below.
 4. **The bot sends an alert.** The alert is saved in the `alerts` table and sent to Telegram. The same rule stays quiet for `ALERT_COOLDOWN_MINUTES` (15) so the channel isn't spammed.
 
-| What we monitor | Triggers when | Message | Detected by |
-|---|---|---|---|
-| Backend health | `/health` fails 3 times in a row (checked every minute) | `[ALERT] CampusFind backend is down since 14:42` | `monitoring/watchdog.py` (separate process) |
-| Database | The health check cannot connect | `[ALERT] Database is unreachable` | monitor + `/health` |
-| Server errors | 5 HTTP 500 responses within 5 minutes | `[ALERT] 5 server errors in the last 5 minutes (latest: POST /api/v1/items)` | monitor |
-| AI failures | More than 20% of AI calls fail within 10 minutes (at least 5 calls) | `[WARNING] AI service is failing (30% errors)` | monitor |
-| AI rate limit | Gemini answers HTTP 429 | `[WARNING] AI rate limit reached; match suggestions may be delayed` | sent immediately from `app/ai.py` |
-| Response time | Average above 5 s over 5 minutes (at least 5 requests) | `[WARNING] CampusFind is slow (avg 6.2 s)` | monitor |
+## Metrics, thresholds and reasons
+
+| Category | Metric | Threshold | Reason | Detector |
+|---|---|---|---|---|
+| System | Consecutive failed health checks | >= 3 (default, every 60 s) | Avoid alerting on a single temporary network failure. | External watchdog |
+| System | Database connectivity | 0 successful connections in a check | Stored items and claims depend on database access. | Monitor |
+| System | HTTP 5xx errors | >= 5 in 5 minutes | Repeated server errors suggest a persistent fault. | Monitor |
+| System | Mean response time | > 5 s in 5 minutes, at least 5 requests | Long waits disrupt item search and posting. | Monitor |
+| AI | Gemini failure rate | > 20% in 10 minutes, at least 5 calls | Frequent failures mean students increasingly rely on fallback; minimum sample reduces noise. | Monitor |
+| AI | Gemini rate limit | Any HTTP 429 | Quota exhaustion requires immediate investigation. | Monitor |
+| Business | Pending claims | >= 10 currently pending | A backlog can delay returning lost property; ten is an initial review threshold for a small campus prototype. | Database count in Monitor.check() |
+
+Thresholds are initial operational choices, not production-validated limits. Review them after collecting normal usage data. The pending-claims count is taken from actual stored Claim rows with status `pending`; approved, rejected and withdrawn claims are excluded. The admin metrics response includes `business.pendingClaims` (null before a successful check or when unavailable) and `business.pendingClaimsThreshold`. No personal claim details are sent to Telegram.
+
+Every automatic firing alert includes its metric, observed value, threshold and a suggested action (the watchdog also reports outage time). Example (illustrative, not actual evidence):
+
+```
+[WARNING] Metric: Pending claims | Value: 12 | Threshold: >= 10 | Action: Review unresolved claims
+```
+
+## Incident response steps
+
+1. The team member receiving the alert acknowledges it in the team channel and records the time, metric, value and threshold.
+2. Follow the relevant response below; avoid changing real claims or disabling security controls simply to clear an alert.
+3. Run checks again and verify that the metric is healthy. Record the cause, action and recovery time. The watchdog sends recovery messages; other rules stop firing once healthy.
+
+| Alert | Response steps |
+|---|---|
+| Backend unavailable | Check watchdog connectivity, backend process and logs; restart only after identifying the issue; verify `/api/v1/health` returns 200. |
+| Database | Check database service, network and connection configuration without exposing secrets; restore connectivity and check health. |
+| Server errors | Inspect recent 5xx logs, reproduce the affected request safely, fix and run tests; confirm errors stop. |
+| Slow requests | Identify slow routes in logs or timings, inspect database queries or external API delays, then remeasure latency. |
+| AI failures | Check Gemini availability, configuration and error codes; confirm fallback works and retest successful calls. |
+| AI rate limit | Check quota, reduce request frequency and respect rate limits; confirm subsequent successful calls. |
+| Pending claims | Review backlog with item finders, prioritize old claims, verify ownership before approval or rejection, and recheck the count. |
 
 The "backend is down" rule lives outside the backend because a crashed process cannot send its own alert. The watchdog also sends a `[RESOLVED]` message when the backend comes back.
 
@@ -55,3 +82,11 @@ Log in as `admin@campusfind.test`, open **Monitoring** and:
 - **AI failures:** set `GEMINI_API_KEY` to an invalid key, then use "Turn into a post" five times. The fallback keeps the app working while the warning fires.
 
 `GET /api/v1/admin/metrics` returns the same numbers as JSON: request counts, errors, average and p95 response time, AI calls and failures, a 15-minute timeline, and the last 20 alerts.
+
+## Verify the business alert and record evidence
+
+Use a disposable local database, not production. Create at least ten pending claims through normal application workflows (use distinct eligible items/accounts as required by validation). Run checks from the existing admin Monitoring page. Inspect the admin metrics JSON for `business.pendingClaims` and confirm a matching `pending_claims` alert appears and Telegram receives its metric, value and threshold. Resolve enough test claims to drop below ten, rerun checks and confirm the count falls. A recently fired rule may be suppressed by the configured cooldown.
+
+For a simpler live rubric demonstration, use the existing Simulate error control five times and Run checks now, then confirm the actual Telegram message. A test message alone does not prove a threshold rule fired. Keep the timestamp, alert text, admin metrics and actual delivery evidence. Do not claim successful live delivery until observed. The existing frontend may not display the new business field as its own card; use the admin metrics JSON for verification.
+
+Run the added automated checks from the repository root: `python -m pytest tests/test_monitoring_upgrade.py -q`. These check rule boundaries and database counting with an isolated database, not live Telegram.

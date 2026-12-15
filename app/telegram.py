@@ -23,7 +23,7 @@ def send(text: str) -> bool:
                                      "disable_web_page_preview": True}, timeout=10)
         if resp.status_code == 200 and resp.json().get("ok"):
             return True
-        logger.error("Telegram rejected the alert (HTTP %s): %s", resp.status_code, resp.text[:200])
+        logger.error("Telegram rejected the alert (HTTP %s)", resp.status_code)
     except Exception as exc:  # network problems must never break the app
-        logger.error("Could not reach Telegram: %s", exc)
+        logger.error("Could not reach Telegram: %s", type(exc).__name__)
     return False

@@ -44,15 +44,19 @@ def log(msg):
 def send(text):
     if not (TOKEN and CHAT_ID):
         log(f"(Telegram not configured) {text}")
-        return
+        return False
     data = json.dumps({"chat_id": CHAT_ID, "text": text}).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=data,
                                  headers={"Content-Type": "application/json"})
     try:
-        urllib.request.urlopen(req, timeout=10).read()
-        log(f"Sent: {text}")
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            accepted = json.loads(resp.read()).get("ok") is True
+        if accepted:
+            log(f"Sent: {text}")
+        return accepted
     except Exception as exc:
-        log(f"Could not send Telegram alert: {exc}")
+        log(f"Could not send Telegram alert: {type(exc).__name__}")
+        return False
 
 
 def healthy():
@@ -70,7 +74,7 @@ def main():
         if healthy():
             if alerted:
                 minutes = max(1, round((time.time() - first_failure) / 60))
-                send(f"[RESOLVED] CampusFind backend is back up (down for about {minutes} min)")
+                send(f"[RESOLVED] Metric: Consecutive failed health checks | Value: 0 | Threshold: >= {FAILURES} | Backend recovered after about {minutes} min")
             failures, first_failure, alerted = 0, None, False
         else:
             failures += 1
@@ -78,8 +82,7 @@ def main():
             log(f"Health check failed ({failures}/{FAILURES})")
             if failures >= FAILURES and not alerted:
                 since = datetime.fromtimestamp(first_failure).strftime("%H:%M")
-                send(f"[ALERT] CampusFind backend is down since {since}")
-                alerted = True
+                alerted = send(f"[ALERT] Metric: Consecutive failed health checks | Value: {failures} | Threshold: >= {FAILURES} | Down since: {since} | Action: Check backend and database")
         time.sleep(INTERVAL)
 
 
